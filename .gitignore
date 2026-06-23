@@ -1,0 +1,20 @@
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary or system files
+node_modules/
+dist/
+build/
+.gemini/
+*.log

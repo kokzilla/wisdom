@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบฐานข้อมูล ศูนย์นวัตกรรมและเทคโนโลยีภูมิปัญญาบุรีรัมย์</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body data-role="user" data-theme="default">
+
+  <!-- Header Section -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="logo-icon">BRU</div>
+        <div class="brand-text">
+          <h1 id="nav-title-main">ศูนย์นวัตกรรมและเทคโนโลยีภูมิปัญญา</h1>
+          <p id="nav-title-sub">มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+        </div>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-menu" id="navigation-links-menu">
+        <li><a href="#" class="nav-link active" data-target="dashboard-sec"><i class="fa-solid fa-chart-line"></i> <span data-key="menu-home">หน้าหลัก & แผนที่</span></a></li>
+        <li><a href="#" class="nav-link" data-target="wisdom-sec"><i class="fa-solid fa-lightbulb"></i> <span data-key="menu-wisdom">คลังปัญญา</span></a></li>
+        <li><a href="#" class="nav-link" data-target="products-sec"><i class="fa-solid fa-gift"></i> <span data-key="menu-products">ผลิตภัณฑ์พรีเมียม</span></a></li>
+        <li><a href="#" class="nav-link" data-target="courses-sec"><i class="fa-solid fa-graduation-cap"></i> <span data-key="menu-courses">หลักสูตรระยะสั้น</span></a></li>
+        <li><a href="#" class="nav-link" data-target="exhibition-sec"><i class="fa-solid fa-landmark"></i> <span data-key="menu-exhibition">นิทรรศการ & สื่อ</span></a></li>
+        <li><a href="#" class="nav-link" data-target="system-sec"><i class="fa-solid fa-database"></i> <span data-key="menu-system">ฐานข้อมูล & API</span></a></li>
+        <!-- Mobile Login Button (Shown inside hamburger menu dropdown) -->
+        <li class="mobile-login-selector-item" style="border-top: 1px solid var(--glass-border); padding-top: 12px; margin-top: 6px;">
+          <button class="control-btn" id="login-btn-mobile" onclick="openLoginModal(); toggleMobileMenu();" style="width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.9rem;">
+            <i class="fa-solid fa-right-to-bracket"></i> <span data-key="btn-login">เข้าสู่ระบบ</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Controls Panel (Language, Theme, Role) -->
+      <div class="controls-container">
+        <!-- Language Switcher -->
+        <button class="control-btn" id="lang-toggle-btn" onclick="toggleLanguage()">
+          <i class="fa-solid fa-globe"></i> <span>EN</span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <button class="control-btn" id="theme-toggle-btn" onclick="toggleTheme()">
+          <i class="fa-solid fa-palette"></i> <span data-key="btn-theme">สลับธีม</span>
+        </button>
+
+        <!-- Hamburger Toggle (Mobile Only) -->
+        <button class="control-btn hamburger-menu-btn" id="hamburger-toggle" onclick="toggleMobileMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Login Button (Desktop Only) -->
+        <button class="control-btn header-login-btn" id="login-btn-desktop" onclick="openLoginModal()">
+          <i class="fa-solid fa-right-to-bracket"></i> <span data-key="btn-login">เข้าสู่ระบบ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="content-container">
+      
+      <!-- ==================== TAB 1: DASHBOARD & INTERACTIVE MAP ==================== -->
+      <section id="dashboard-sec" class="section-container active">
+        <!-- Hero Section -->
+        <div class="hero">
+          <div class="hero-text">
+            <h2 id="hero-title">ศูนย์นวัตกรรมและเทคโนโลยีภูมิปัญญาบุรีรัมย์</h2>
+            <p id="hero-subtitle">ระบบสารสนเทศคลังปัญญา ทุนวัฒนธรรม และผลิตภัณฑ์ชุมชนพรีเมียม เพื่อการพัฒนาเศรษฐกิจสร้างสรรค์และการเรียนรู้ตลอดชีวิต ภายใต้โครงการพัฒนาปีงบประมาณ 2567 - 2569</p>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-val" id="stat-wisdoms">24</div>
+                <div class="stat-label" data-key="stat-label-wisdom">ภูมิปัญญา & ทุนวัฒนธรรม</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" id="stat-products">14</div>
+                <div class="stat-label" data-key="stat-label-product">ผลิตภัณฑ์พรีเมียม</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" id="stat-courses">8</div>
+                <div class="stat-label" data-key="stat-label-course">หลักสูตรฝึกอบรม</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" id="stat-impacts">1,820</div>
+                <div class="stat-label" data-key="stat-label-impact">ผู้ได้รับประโยชน์ (ราย)</div>
+              </div>
+            </div>
+          </div>
+          <div style="background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem; text-align: center; backdrop-filter: blur(10px);">
+            <h4 style="color: var(--accent-color); margin-bottom: 1rem;" data-key="banner-title">ผลิตภัณฑ์ไฮไลท์เด่นประจำปี</h4>
+            <div style="position: relative; overflow: hidden; border-radius: 12px; height: 200px; background: linear-gradient(135deg, var(--secondary-color), var(--primary-color)); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+              <i class="fa-solid fa-shirt" style="font-size: 4rem; color: var(--accent-color); opacity: 0.6;"></i>
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); padding: 10px; font-size: 0.85rem;">
+                <strong style="color: var(--accent-color);">ผ้าซิ่นตีนแดงบุรีรัมย์ (ผ้าไหมหางกระรอกคู่)</strong><br>
+                <span style="font-size: 0.75rem; color: #cbd5e1;">ยกระดับคุณภาพด้วยเทคโนโลยีลดการตกสีและยืดอายุการใช้งาน</span>
+              </div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);" data-key="banner-desc">พัฒนาและวิจัยโดย คณะมนุษยศาสตร์และสังคมศาสตร์ ร่วมกับ ชุมชนบ้านนาโพธิ์</p>
+          </div>
+        </div>
+
+        <!-- Interactive Map Section (Full Width Layout) -->
+        <div class="map-section-vertical">
+          <!-- Map Header Bar (Title, Legend, and Mobile Toggle) -->
+          <div class="map-header-bar">
+            <div class="map-title-text">
+              <h3 data-key="map-card-title">แผนที่สารสนเทศภูมิปัญญาบุรีรัมย์</h3>
+              <p data-key="map-card-subtitle">แสดงหมุดคลังปัญญา ผลิตภัณฑ์พรีเมียม และหลักสูตรรายอำเภอ</p>
+            </div>
+            
+            <div class="map-header-controls">
+              <!-- Legend (Click to Toggle) -->
+              <div class="badge-legend" style="margin-top: 0;">
+                <div class="legend-item" id="legend-wisdom" onclick="togglePinLegend('wisdom')" style="cursor: pointer; user-select: none;" title="คลิกเพื่อ แสดง/ซ่อน หมุด"><span class="dot dot-wisdom"></span><span data-key="legend-wisdom">คลังปัญญา</span></div>
+                <div class="legend-item" id="legend-product" onclick="togglePinLegend('product')" style="cursor: pointer; user-select: none;" title="คลิกเพื่อ แสดง/ซ่อน หมุด"><span class="dot dot-product"></span><span data-key="legend-product">ผลิตภัณฑ์</span></div>
+                <div class="legend-item" id="legend-course" onclick="togglePinLegend('course')" style="cursor: pointer; user-select: none;" title="คลิกเพื่อ แสดง/ซ่อน หมุด"><span class="dot dot-course"></span><span data-key="legend-course">หลักสูตร</span></div>
+              </div>
+              
+              <!-- Mobile Filter Toggle Button -->
+              <button class="control-btn" id="mobile-filter-btn" onclick="toggleMobileFilters()">
+                <i class="fa-solid fa-filter"></i> <span data-key="filter-btn-mobile">ตัวกรอง</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Filter Bar (Grid on Desktop, Drawer on Mobile) -->
+          <div class="horizontal-filter-bar" id="filters-container-bar">
+            <!-- Mobile Header Title -->
+            <div class="mobile-filter-header">
+              <h4 data-key="filter-panel-title">ตัวกรองแผนที่ขั้นสูง</h4>
+              <button class="popover-close" onclick="toggleMobileFilters()">&times;</button>
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-search-label">คำค้นหาหลัก</label>
+              <input type="text" class="search-input" id="map-search-query" placeholder="ระบุคำค้นหา..." oninput="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-district-label">เลือกอำเภอ / พื้นที่</label>
+              <select class="filter-select" id="filter-map-district" onchange="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+                <option value="all" data-key="opt-all-districts">ทุกอำเภอในจังหวัดบุรีรัมย์</option>
+              </select>
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-type-label">ประเภทข้อมูล</label>
+              <select class="filter-select" id="filter-map-datatype" onchange="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+                <option value="all" data-key="opt-all-datatypes">แสดงประเภทข้อมูลทั้งหมด</option>
+                <option value="wisdom" data-key="opt-datatype-wisdom">ภูมิปัญญา & ทุนวัฒนธรรม</option>
+                <option value="product" data-key="opt-datatype-product">ผลิตภัณฑ์ชุมชนพรีเมียม</option>
+                <option value="course" data-key="opt-datatype-course">หลักสูตรระยะสั้น</option>
+              </select>
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-taxonomy-label">หมวดหมู่ภูมิปัญญา</label>
+              <select class="filter-select" id="filter-map-taxonomy" onchange="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+                <option value="all" data-key="opt-all-taxonomies">ทุกหมวดหมู่ (Taxonomy)</option>
+                <option value="weaving" data-key="opt-tax-weaving">ผ้าทอ / สิ่งทอ</option>
+                <option value="basketry" data-key="opt-tax-basketry">เครื่องจักสาน</option>
+                <option value="food" data-key="opt-tax-food">อาหาร / เครื่องดื่มแปรรูป</option>
+                <option value="herbs" data-key="opt-tax-herbs">สมุนไพร / ยาโบราณ</option>
+                <option value="arts" data-key="opt-tax-arts">ศิลปะการแสดง / ดนตรี</option>
+              </select>
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-faculty-label">คณะผู้รับผิดชอบ</label>
+              <select class="filter-select" id="filter-map-faculty" onchange="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+                <option value="all" data-key="opt-all-faculties">ทุกคณะ / หน่วยงาน</option>
+                <option value="edu" data-key="fac-edu">คณะครุศาสตร์</option>
+                <option value="sci" data-key="fac-sci">คณะวิทยาศาสตร์</option>
+                <option value="agri" data-key="fac-agri">คณะเทคโนโลยีการเกษตร</option>
+                <option value="human" data-key="fac-human">คณะมนุษยศาสตร์และสังคมศาสตร์</option>
+                <option value="manage" data-key="fac-manage">คณะวิทยาการจัดการ</option>
+                <option value="ind" data-key="fac-ind">คณะเทคโนโลยีอุตสาหกรรม</option>
+                <option value="nurse" data-key="fac-nurse">คณะพยาบาลศาสตร์</option>
+              </select>
+            </div>
+
+            <div class="filter-group-horizontal">
+              <label data-key="filter-year-label">ปีงบประมาณดำเนินโครงการ</label>
+              <select class="filter-select" id="filter-map-year" onchange="updateMapFilters()" style="padding: 8px 12px; font-size: 0.85rem;">
+                <option value="all" data-key="opt-all-years">ทุกปีงบประมาณ (67 - 69)</option>
+                <option value="2567" data-key="opt-year-67">ปีงบประมาณ 2567</option>
+                <option value="2568" data-key="opt-year-68">ปีงบประมาณ 2568</option>
+                <option value="2569" data-key="opt-year-69">ปีงบประมาณ 2569</option>
+              </select>
+            </div>
+
+            <button class="control-btn" style="height: 38px; margin-top: 19px; justify-content: center; width: 42px;" onclick="resetMapFilters()" title="ล้างตัวเลือก">
+              <i class="fa-solid fa-arrow-rotate-left"></i>
+            </button>
+          </div>
+
+          <!-- Google Map Container & Detail Popover -->
+          <div class="map-wrapper-vertical" style="position: relative; width: 100%;">
+            <div id="buriram-leaflet-map" style="width: 100%; height: 600px; border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: var(--shadow-primary); z-index: 5; margin-bottom: 1rem;"></div>
+
+            <!-- Map Interactive Popup Panel -->
+            <div class="map-popover" id="map-detail-popover" style="z-index: 1000;">
+              <div class="popover-header">
+                <span class="popover-type wisdom" id="popover-badge">คลังปัญญา</span>
+                <button class="popover-close" onclick="closeMapPopover()">&times;</button>
+              </div>
+              <h4 class="popover-title" id="popover-title">ผ้าซิ่นตีนแดงบุรีรัมย์</h4>
+              <p class="popover-desc" id="popover-description">ภูมิปัญญาการทอผ้าพื้นเมืองที่เป็นเอกลักษณ์เฉพาะของจังหวัดบุรีรัมย์ โดยมีการทอหัวและเชิงเป็นสีแดงด้วยไหมพิเศษและเทคนิคย้อมโบราณ</p>
+              <div class="popover-meta">
+                <div class="metadata-item"><i class="fa-solid fa-map-pin"></i> <span id="popover-district">นาโพธิ์</span></div>
+                <div class="metadata-item"><i class="fa-solid fa-school"></i> <span id="popover-faculty">คณะวิทยาศาสตร์</span></div>
+                <div class="metadata-item"><i class="fa-solid fa-calendar-days"></i> <span id="popover-year">ปีงบประมาณ 2567</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: WISDOM LIBRARY ==================== -->
+      <section id="wisdom-sec" class="section-container">
+        <div class="section-header">
+          <div class="section-title">
+            <h2 data-key="wisdom-header-title">คลังปัญญาและทุนวัฒนธรรมบุรีรัมย์</h2>
+            <p data-key="wisdom-header-subtitle">บันทึกองค์ความรู้ เทคโนโลยีชุมชน และปราชญ์ชาวบ้านที่มีค่า</p>
+          </div>
+          
+          <!-- Data entry button (Write Role Only) -->
+          <button class="control-btn write-only" onclick="toggleDataEntryForm('wisdom-form')" style="background: var(--accent-color); color: #000; border: none;">
+            <i class="fa-solid fa-plus"></i> <span data-key="btn-add-wisdom">บันทึกข้อมูลภูมิปัญญาใหม่</span>
+          </button>
+        </div>
+
+        <!-- Data Entry Form for Wisdom (Hidden by default, displayed to writers) -->
+        <div class="data-entry-panel" id="wisdom-form" style="display: none;">
+          <h3 style="margin-bottom: 1.5rem; color: var(--accent-color);"><i class="fa-solid fa-edit"></i> <span data-key="form-wisdom-title">เพิ่มรายการภูมิปัญญาท้องถิ่น</span></h3>
+          <form onsubmit="addNewWisdom(event)">
+            <div class="form-grid">
+              <div class="filter-group">
+                <label>ชื่อภูมิปัญญา (ภาษาไทย)</label>
+                <input type="text" class="search-input" id="w-title-th" required placeholder="เช่น การปั้นดินด่านเกวียนโบราณ">
+              </div>
+              <div class="filter-group">
+                <label>ชื่อภูมิปัญญา (ภาษาอังกฤษ)</label>
+                <input type="text" class="search-input" id="w-title-en" required placeholder="เช่น Traditional Clay Pottery">
+              </div>
+              <div class="filter-group">
+                <label>หมวดหมู่ (Taxonomy)</label>
+                <select class="filter-select" id="w-taxonomy" required>
+                  <option value="weaving">ผ้าทอ / สิ่งทอ</option>
+                  <option value="basketry">เครื่องจักสาน</option>
+                  <option value="food">อาหาร / เครื่องดื่มแปรรูป</option>
+                  <option value="herbs">สมุนไพร / ยาโบราณ</option>
+                  <option value="arts">ศิลปะการแสดง / ดนตรี</option>
+                </select>
+              </div>
+              <div class="filter-group" style="grid-column: span 2;">
+                <label>รายละเอียด / องค์ความรู้ / ปราชญ์ชาวบ้าน</label>
+                <input type="text" class="search-input" id="w-desc" required placeholder="รายละเอียดที่มา วิธีการ และปราชญ์ท้องถิ่นผู้ถือครองภูมิปัญญา...">
+              </div>
+              <div class="filter-group">
+                <label>อำเภอ / พิกัดที่พบ</label>
+                <select class="filter-select" id="w-district" required></select>
+              </div>
+              <div class="filter-group">
+                <label>คณะผู้รับผิดชอบพัฒนา</label>
+                <select class="filter-select" id="w-faculty" required>
+                  <option value="sci">คณะวิทยาศาสตร์</option>
+                  <option value="human">คณะมนุษยศาสตร์และสังคมศาสตร์</option>
+                  <option value="agri">คณะเทคโนโลยีการเกษตร</option>
+                  <option value="edu">คณะครุศาสตร์</option>
+                  <option value="manage">คณะวิทยาการจัดการ</option>
+                  <option value="ind">คณะเทคโนโลยีอุตสาหกรรม</option>
+                  <option value="nurse">คณะพยาบาลศาสตร์</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>ปีงบประมาณ</label>
+                <select class="filter-select" id="w-year" required>
+                  <option value="2567">2567</option>
+                  <option value="2568">2568</option>
+                  <option value="2569">2569</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>ชื่อผู้เป็นปราชญ์ชาวบ้าน</label>
+                <input type="text" class="search-input" id="w-sage" required placeholder="เช่น นายสมใจ ปราชญ์ไหมไทย">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="control-btn" onclick="toggleDataEntryForm('wisdom-form')"><span data-key="btn-cancel">ยกเลิก</span></button>
+              <button type="submit" class="control-btn" style="background: var(--success-color); color: #fff; border: none;"><span data-key="btn-save">บันทึกข้อมูล</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search and Filter Bar -->
+        <div class="search-bar-wrapper">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="search-input" id="wisdom-search" placeholder="ค้นหาภูมิปัญญา ปราชญ์ชุมชน หรือคณะวิจัย..." oninput="renderWisdomGrid()">
+          </div>
+          <div class="search-filters-compact">
+            <select class="filter-select" id="wisdom-tax-filter" onchange="renderWisdomGrid()">
+              <option value="all" data-key="opt-all-taxonomies">ทุกหมวดหมู่</option>
+              <option value="weaving">ผ้าทอ / สิ่งทอ</option>
+              <option value="basketry">เครื่องจักสาน</option>
+              <option value="food">อาหาร / เครื่องดื่ม</option>
+              <option value="herbs">สมุนไพร</option>
+              <option value="arts">ศิลปะการแสดง</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid of wisdom cards -->
+        <div class="card-grid" id="wisdom-grid-container"></div>
+      </section>
+
+      <!-- ==================== TAB 3: PREMIUM PRODUCTS ==================== -->
+      <section id="products-sec" class="section-container">
+        <div class="section-header">
+          <div class="section-title">
+            <h2 data-key="products-header-title">ผลิตภัณฑ์ชุมชนระดับพรีเมียม (Premium Products)</h2>
+            <p data-key="products-header-subtitle">คลังข้อมูลผลิตภัณฑ์นวัตกรรมยกระดับ พร้อมคุณสมบัติ สตอรี่ และข้อมูลการพัฒนา</p>
+          </div>
+          
+          <button class="control-btn write-only" onclick="toggleDataEntryForm('product-form')" style="background: var(--accent-color); color: #000; border: none;">
+            <i class="fa-solid fa-plus"></i> <span data-key="btn-add-product">เพิ่มผลิตภัณฑ์พรีเมียมใหม่</span>
+          </button>
+        </div>
+
+        <!-- Product Data Entry Form (Hidden by default) -->
+        <div class="data-entry-panel" id="product-form" style="display: none;">
+          <h3 style="margin-bottom: 1.5rem; color: var(--accent-color);"><i class="fa-solid fa-box-open"></i> <span data-key="form-product-title">เพิ่มข้อมูลผลิตภัณฑ์และเรื่องราว</span></h3>
+          <form onsubmit="addNewProduct(event)">
+            <div class="form-grid">
+              <div class="filter-group">
+                <label>ชื่อผลิตภัณฑ์ (ภาษาไทย)</label>
+                <input type="text" class="search-input" id="p-title-th" required placeholder="เช่น สบู่สมุนไพรหอมแดงสกัด">
+              </div>
+              <div class="filter-group">
+                <label>ชื่อผลิตภัณฑ์ (ภาษาอังกฤษ)</label>
+                <input type="text" class="search-input" id="p-title-en" required placeholder="เช่น Premium Shallot Extract Soap">
+              </div>
+              <div class="filter-group">
+                <label>คณะพัฒนาผลิตภัณฑ์</label>
+                <select class="filter-select" id="p-faculty" required>
+                  <option value="sci">คณะวิทยาศาสตร์</option>
+                  <option value="human">คณะมนุษยศาสตร์และสังคมศาสตร์</option>
+                  <option value="agri">คณะเทคโนโลยีการเกษตร</option>
+                  <option value="edu">คณะครุศาสตร์</option>
+                  <option value="manage">คณะวิทยาการจัดการ</option>
+                  <option value="ind">คณะเทคโนโลยีอุตสาหกรรม</option>
+                  <option value="nurse">คณะพยาบาลศาสตร์</option>
+                </select>
+              </div>
+              <div class="filter-group" style="grid-column: span 2;">
+                <label>เรื่องราวเชิงลึกของผลิตภัณฑ์ (Storytelling Metadata)</label>
+                <input type="text" class="search-input" id="p-story" required placeholder="สตอรี่อธิบายที่มา วัฒนธรรม กระบวนการวิจัยพัฒนา และมาตรฐาน...">
+              </div>
+              <div class="filter-group">
+                <label>วัตถุดิบ / ส่วนประกอบเด่น</label>
+                <input type="text" class="search-input" id="p-ingredients" required placeholder="เช่น ดอกหญ้าตีนนก, เส้นไหมแท้">
+              </div>
+              <div class="filter-group">
+                <label>อำเภอเจ้าของวัตถุดิบ</label>
+                <select class="filter-select" id="p-district" required></select>
+              </div>
+              <div class="filter-group">
+                <label>หัวหน้านักวิจัยผู้รับผิดชอบ</label>
+                <input type="text" class="search-input" id="p-researcher" required placeholder="เช่น รศ.ดร. สองเมือง พรบุรี">
+              </div>
+              <div class="filter-group">
+                <label>มาตรฐานที่ได้รับ</label>
+                <input type="text" class="search-input" id="p-standards" placeholder="เช่น มผช., อย., โฆษณาเครื่องสำอาง">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="control-btn" onclick="toggleDataEntryForm('product-form')"><span data-key="btn-cancel">ยกเลิก</span></button>
+              <button type="submit" class="control-btn" style="background: var(--success-color); color: #fff; border: none;"><span data-key="btn-save">บันทึกผลิตภัณฑ์</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="search-bar-wrapper">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="search-input" id="product-search" placeholder="ค้นหาผลิตภัณฑ์ ชุมชน วัตถุดิบ..." oninput="renderProductGrid()">
+          </div>
+          <div class="search-filters-compact">
+            <select class="filter-select" id="product-faculty-filter" onchange="renderProductGrid()">
+              <option value="all" data-key="opt-all-faculties">ทุกคณะ</option>
+              <option value="edu">คณะครุศาสตร์</option>
+              <option value="sci">คณะวิทยาศาสตร์</option>
+              <option value="agri">คณะเทคโนโลยีการเกษตร</option>
+              <option value="human">คณะมนุษยศาสตร์</option>
+              <option value="manage">คณะวิทยาการจัดการ</option>
+              <option value="ind">คณะเทคโนโลยีอุตสาหกรรม</option>
+              <option value="nurse">คณะพยาบาลศาสตร์</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid of premium product cards -->
+        <div class="card-grid" id="product-grid-container"></div>
+      </section>
+
+      <!-- ==================== TAB 4: SHORT COURSES & TRAINING ==================== -->
+      <section id="courses-sec" class="section-container">
+        <div class="section-header">
+          <div class="section-title">
+            <h2 data-key="courses-header-title">ฐานข้อมูลหลักสูตรระยะสั้นและบริการวิชาการ</h2>
+            <p data-key="courses-header-subtitle">ข้อมูลหลักสูตรพัฒนาทักษะอาชีพ เทคโนโลยีชุมชน และสถิติความก้าวหน้า</p>
+          </div>
+          <button class="control-btn write-only" onclick="toggleDataEntryForm('course-form')" style="background: var(--accent-color); color: #000; border: none;">
+            <i class="fa-solid fa-plus"></i> <span data-key="btn-add-course">เพิ่มหลักสูตรใหม่</span>
+          </button>
+        </div>
+
+        <!-- Course Data Entry Form (Hidden by default) -->
+        <div class="data-entry-panel" id="course-form" style="display: none;">
+          <h3 style="margin-bottom: 1.5rem; color: var(--accent-color);"><i class="fa-solid fa-graduation-cap"></i> <span data-key="form-course-title">เพิ่มข้อมูลหลักสูตรฝึกอบรม</span></h3>
+          <form onsubmit="addNewCourse(event)">
+            <div class="form-grid">
+              <div class="filter-group">
+                <label>ชื่อหลักสูตร (ภาษาไทย)</label>
+                <input type="text" class="search-input" id="c-title-th" required placeholder="เช่น หลักสูตรการพัฒนาผู้ประกอบการทอผ้าเชิงสร้างสรรค์">
+              </div>
+              <div class="filter-group">
+                <label>ชื่อหลักสูตร (ภาษาอังกฤษ)</label>
+                <input type="text" class="search-input" id="c-title-en" required placeholder="เช่น Creative Textile Entrepreneurship Program">
+              </div>
+              <div class="filter-group">
+                <label>หน่วยงานร่วมจัด (คณะ)</label>
+                <select class="filter-select" id="c-faculty" required>
+                  <option value="edu">คณะครุศาสตร์</option>
+                  <option value="sci">คณะวิทยาศาสตร์</option>
+                  <option value="agri">คณะเทคโนโลยีการเกษตร</option>
+                  <option value="human">คณะมนุษยศาสตร์และสังคมศาสตร์</option>
+                  <option value="manage">คณะวิทยาการจัดการ</option>
+                  <option value="ind">คณะเทคโนโลยีอุตสาหกรรม</option>
+                  <option value="nurse">คณะพยาบาลศาสตร์</option>
+                </select>
+              </div>
+              <div class="filter-group" style="grid-column: span 2;">
+                <label>กลุ่มเป้าหมายและผลสัมฤทธิ์ของหลักสูตร</label>
+                <input type="text" class="search-input" id="c-target" required placeholder="ระบุกลุ่มผู้รับการฝึกอบรม ผลงาน และจำนวนยอดความสำเร็จ...">
+              </div>
+              <div class="filter-group">
+                <label>พื้นที่จัดการฝึกอบรม (อำเภอ)</label>
+                <select class="filter-select" id="c-district" required></select>
+              </div>
+              <div class="filter-group">
+                <label>จำนวนชั่วโมงเรียน (ชั่วโมง)</label>
+                <input type="number" class="search-input" id="c-hours" required placeholder="เช่น 30">
+              </div>
+              <div class="filter-group">
+                <label>จำนวนผู้อบรมจริง (คน)</label>
+                <input type="number" class="search-input" id="c-trainees" required placeholder="เช่น 45">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="control-btn" onclick="toggleDataEntryForm('course-form')"><span data-key="btn-cancel">ยกเลิก</span></button>
+              <button type="submit" class="control-btn" style="background: var(--success-color); color: #fff; border: none;"><span data-key="btn-save">บันทึกหลักสูตร</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Academic Registrar Connection Simulation Bar -->
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 1.25rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fa-solid fa-network-wired" style="font-size: 2.5rem; color: #10b981;"></i>
+            <div>
+              <h4 style="color: #34d399;" data-key="reg-title">เชื่อมโยงระบบบริหารการศึกษาและทะเบียนราษฎร์ฝึกอบรม</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);" data-key="reg-desc">ระบบเชื่อมโยงผ่าน Rest API อัตโนมัติกับสำนักส่งเสริมวิชาการและงานทะเบียนเพื่อส่งเกรดหรือใบรับรองวิชาชีพทางเลือก (Credit Bank)</p>
+            </div>
+          </div>
+          <button class="control-btn" style="border-color: #10b981; color: #10b981;" onclick="testApiEndpoint('/api/registrar/sync')">
+            <i class="fa-solid fa-rotate"></i> <span data-key="reg-btn-sync">ตรวจสอบการซิงค์ข้อมูล (API)</span>
+          </button>
+        </div>
+
+        <!-- Course Cards -->
+        <div class="card-grid" id="course-grid-container" style="margin-bottom: 3rem;"></div>
+
+        <!-- Operations & Outcome Statistics Table -->
+        <h3 style="font-size: 1.3rem; margin-bottom: 1rem;" data-key="stats-table-title"><i class="fa-solid fa-chart-bar" style="color: var(--accent-color);"></i> สถิติการให้บริการวิชาการและประโยชน์ชุมชน</h3>
+        <div class="table-wrapper">
+          <table id="training-stats-table">
+            <thead>
+              <tr>
+                <th data-key="th-course">ชื่อหลักสูตรอบรม</th>
+                <th data-key="th-faculty">คณะผู้ดูแล</th>
+                <th data-key="th-location">พื้นที่จัดอบรม</th>
+                <th data-key="th-graduates">จำนวนผู้จบหลักสูตร</th>
+                <th data-key="th-status">สถานะเครดิตแบงก์</th>
+                <th data-key="th-outcomes">การนำองค์ความรู้ไปใช้</th>
+              </tr>
+            </thead>
+            <tbody id="training-stats-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: EXHIBITION & CMS ==================== -->
+      <section id="exhibition-sec" class="section-container">
+        <div class="section-header">
+          <div class="section-title">
+            <h2 data-key="exhibit-header-title">คลังนิทรรศการเสมือนจริงและการเผยแพร่ (CMS)</h2>
+            <p data-key="exhibit-header-subtitle">บริหารจัดการเนื้อหาการจัดนิทรรศการ ณ เรือนไทย สำนักศิลปะและวัฒนธรรม บุรีรัมย์</p>
+          </div>
+        </div>
+
+        <div class="exhibition-layout">
+          <!-- Exhibition Physical/Virtual CMS Configuration Panel -->
+          <div class="exhibition-cms-card">
+            <h3 style="color: var(--accent-color); margin-bottom: 1.25rem;"><i class="fa-solid fa-sliders"></i> <span data-key="exhibit-cms-title">ตั้งค่านิทรรศการจัดแสดง</span></h3>
+            
+            <div class="filter-group" style="margin-bottom: 1rem;">
+              <label data-key="exhibit-label-name">ชื่อนิทรรศการปัจจุบัน</label>
+              <input type="text" class="search-input" value="มรดกสิ่งทอและภูมิปัญญาแห่งบุรีรัมย์ปี 67-68" readonly>
+            </div>
+
+            <div class="filter-group" style="margin-bottom: 1rem;">
+              <label data-key="exhibit-label-type">รูปแบบการจัดแสดง</label>
+              <div style="display: flex; gap: 15px; margin-top: 5px;">
+                <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; color: var(--text-color);">
+                  <input type="checkbox" checked disabled> กายภาพ ณ เรือนไทย (Physical)
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; color: var(--text-color);">
+                  <input type="checkbox" checked disabled> นิทรรศการเสมือนจริง (Virtual 3D)
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group" style="margin-bottom: 1.5rem;">
+              <label data-key="exhibit-label-desc">รายละเอียดห้องแสดงนิทรรศการ</label>
+              <textarea class="search-input" style="height: 120px; font-family: var(--font-family); resize: none;" readonly>ห้องโถงกลางเรือนไทย จัดแสดงลายผ้าหางกระรอกคู่โบราณ ลายผ้าตีนแดงที่เป็นเอกลักษณ์ และเครื่องจักสานเถาวัลย์สตรีมลายูเพื่อยกระดับส่งออก นิทรรศการเสมือนจริงลิงก์ผ่านกล้อง VR 360 องศา</textarea>
+            </div>
+
+            <button class="control-btn write-only" style="width: 100%; background: var(--secondary-color); color: #fff; border: none; justify-content: center; padding: 12px;">
+              <i class="fa-solid fa-pen-to-square"></i> <span data-key="exhibit-btn-edit">แก้ไขเนื้อหานิทรรศการ (CMS)</span>
+            </button>
+            
+            <!-- Virtual Exhibition Mock Embed Card -->
+            <div style="margin-top: 2rem; border-radius: 16px; overflow: hidden; border: 1px solid var(--accent-color); position: relative; height: 180px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, rgba(3,10,22,0.9) 100%);">
+              <i class="fa-solid fa-vr-cardboard" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;"></i>
+              <div style="position: absolute; text-align: center; width: 100%; bottom: 15px; padding: 0 10px;">
+                <h4 style="font-size: 0.9rem; margin-bottom: 5px; color:#fff;" data-key="vr-title">เปิดนิทรรศการเสมือนจริง 3D Virtual</h4>
+                <p style="font-size: 0.7rem; color: var(--accent-color);" data-key="vr-subtitle">สำรวจสถาปัตยกรรมเรือนไทยและผ้าโบราณบุรีรัมย์ 360°</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PR Media Library Gallery -->
+          <div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 1.25rem;"><i class="fa-solid fa-folder-open" style="color: var(--accent-color);"></i> <span data-key="pr-title">คลังจัดเก็บสื่อดิจิทัล & ข่าวประชาสัมพันธ์ (PR Media Hub)</span></h3>
+            
+            <div class="exhibition-media-gallery">
+              <!-- Media 1 -->
+              <div class="media-card">
+                <div class="media-preview">
+                  <i class="fa-solid fa-play-circle play-icon"></i>
+                </div>
+                <div class="media-info">
+                  <h4 data-key="m1-title">วิดีโอ Storytelling: ปราชญ์ทอผ้าตีนแดงแห่งนาโพธิ์</h4>
+                  <p data-key="m1-desc">รูปแบบไฟล์: MP4 วิดีโอสารคดีสั้นบอกเล่าวิถีชุมชนและนวัตกรรมเคมีสีธรรมชาติ</p>
+                </div>
+              </div>
+
+              <!-- Media 2 -->
+              <div class="media-card">
+                <div class="media-preview" style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(16,185,129,0.2));">
+                  <i class="fa-solid fa-file-pdf" style="font-size: 2.5rem; color: #f59e0b;"></i>
+                </div>
+                <div class="media-info">
+                  <h4 data-key="m2-title">แผ่นพับดิจิทัล: แผนที่ท่องเที่ยวเชิงทุนวัฒนธรรมบุรีรัมย์</h4>
+                  <p data-key="m2-desc">รูปแบบไฟล์: PDF รวมข้อมูลโฮมสเตย์ แหล่งทอผ้า และสัญญะทางประวัติศาสตร์</p>
+                </div>
+              </div>
+
+              <!-- Media 3 -->
+              <div class="media-card">
+                <div class="media-preview">
+                  <i class="fa-solid fa-play-circle play-icon"></i>
+                </div>
+                <div class="media-info">
+                  <h4 data-key="m3-title">วิดีโอสัมภาษณ์พิเศษ: ปราชญ์จักสานไม้ไผ่อำเภอพุทไธสง</h4>
+                  <p data-key="m3-desc">รูปแบบไฟล์: MP4 กระบวนการขึ้นรูปตระกร้าลายประยุกต์ร่วมสมัย</p>
+                </div>
+              </div>
+
+              <!-- Media 4 -->
+              <div class="media-card">
+                <div class="media-preview" style="background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(11,43,92,0.2));">
+                  <i class="fa-solid fa-newspaper" style="font-size: 2.5rem; color: #10b981;"></i>
+                </div>
+                <div class="media-info">
+                  <h4 data-key="m4-title">ข่าวประชาสัมพันธ์: นิทรรศการเรือนไทยก้าวเข้าสู่ระบบดิจิทัล</h4>
+                  <p data-key="m4-desc">รูปแบบไฟล์: HTML บันทึกงานสัมมนาเทคโนโลยีชุมชนและทุนวัฒนธรรม</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: DATABASE SCHEMA & API PLAYGROUND ==================== -->
+      <section id="system-sec" class="section-container">
+        <div class="section-header">
+          <div class="section-title">
+            <h2 data-key="sys-title">สถาปัตยกรรมระบบฐานข้อมูล และ Rest APIs Integration</h2>
+            <p data-key="sys-subtitle">การออกแบบโครงสร้างตารางข้อมูลเชิงสัมพันธ์และโมดูลการเชื่อมต่อระบบ</p>
+          </div>
+        </div>
+
+        <div class="schema-grid">
+          <!-- Schema Viewer -->
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;" data-key="sys-db-title"><i class="fa-solid fa-table" style="color: var(--accent-color);"></i> โครงสร้างฐานข้อมูล Relational (PostgreSQL Schema)</h3>
+            <div class="schema-box">
+              <span style="color: #6ee7b7;">-- 1. ตารางเก็บข้อมูลคลังปัญญาและทุนวัฒนธรรม</span><br>
+              <span style="color: #f472b6;">CREATE TABLE</span> wisdom_library (<br>
+              &nbsp;&nbsp;id <span style="color: #38bdf8;">SERIAL PRIMARY KEY</span>,<br>
+              &nbsp;&nbsp;title_th <span style="color: #38bdf8;">VARCHAR(255) UNIQUE</span>,<br>
+              &nbsp;&nbsp;title_en <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;taxonomy_type <span style="color: #38bdf8;">VARCHAR(50)</span>, <span style="color: #94a3b8;">-- weaving, basketry, food, herbs, arts</span><br>
+              &nbsp;&nbsp;description <span style="color: #38bdf8;">TEXT</span>,<br>
+              &nbsp;&nbsp;district_id <span style="color: #38bdf8;">VARCHAR(50)</span>,<br>
+              &nbsp;&nbsp;sage_name <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;faculty_code <span style="color: #38bdf8;">VARCHAR(20)</span>,<br>
+              &nbsp;&nbsp;fiscal_year <span style="color: #38bdf8;">INT</span><br>
+              );<br><br>
+              
+              <span style="color: #6ee7b7;">-- 2. ตารางผลิตภัณฑ์พรีเมียมและ Storytelling</span><br>
+              <span style="color: #f472b6;">CREATE TABLE</span> premium_products (<br>
+              &nbsp;&nbsp;id <span style="color: #38bdf8;">SERIAL PRIMARY KEY</span>,<br>
+              &nbsp;&nbsp;product_name_th <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;product_name_en <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;story_text <span style="color: #38bdf8;">TEXT</span>, <span style="color: #94a3b8;">-- Storytelling metadata</span><br>
+              &nbsp;&nbsp;key_ingredients <span style="color: #38bdf8;">TEXT</span>,<br>
+              &nbsp;&nbsp;standards <span style="color: #38bdf8;">VARCHAR(255)</span>, <span style="color: #94a3b8;">-- เช่น มผช, อย</span><br>
+              &nbsp;&nbsp;research_team <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;faculty_code <span style="color: #38bdf8;">VARCHAR(20)</span>,<br>
+              &nbsp;&nbsp;district_id <span style="color: #38bdf8;">VARCHAR(50)</span><br>
+              );<br><br>
+              
+              <span style="color: #6ee7b7;">-- 3. ตารางหลักสูตรระยะสั้นและประวัติผู้อบรม</span><br>
+              <span style="color: #f472b6;">CREATE TABLE</span> training_courses (<br>
+              &nbsp;&nbsp;id <span style="color: #38bdf8;">SERIAL PRIMARY KEY</span>,<br>
+              &nbsp;&nbsp;course_name_th <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;course_name_en <span style="color: #38bdf8;">VARCHAR(255)</span>,<br>
+              &nbsp;&nbsp;hours <span style="color: #38bdf8;">INT</span>,<br>
+              &nbsp;&nbsp;trainee_count <span style="color: #38bdf8;">INT</span>,<br>
+              &nbsp;&nbsp;credit_bank_status <span style="color: #38bdf8;">BOOLEAN DEFAULT TRUE</span>,<br>
+              &nbsp;&nbsp;target_outcomes <span style="color: #38bdf8;">TEXT</span>,<br>
+              &nbsp;&nbsp;faculty_code <span style="color: #38bdf8;">VARCHAR(20)</span>,<br>
+              &nbsp;&nbsp;district_id <span style="color: #38bdf8;">VARCHAR(50)</span><br>
+              );
+            </div>
+          </div>
+
+          <!-- API Simulator Playground -->
+          <div class="api-tester">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--accent-color);"><i class="fa-solid fa-flask"></i> <span data-key="sys-api-title">เครื่องมือทดสอบ API Integration Playground</span></h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;" data-key="sys-api-desc">ทดลองเรียก REST API เพื่อซิงโครไนซ์ข้อมูลกับระบบทะเบียนมหาลัยฯ หรือระบบภายนอกอื่นๆ</p>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 1.5rem;">
+              <select class="filter-select" id="api-endpoint-selector" style="flex-grow: 1; font-family: var(--font-mono);">
+                <option value="/api/wisdoms?district=na_pho">GET /api/wisdoms?district=na_pho</option>
+                <option value="/api/products/premium">GET /api/products/premium</option>
+                <option value="/api/registrar/sync">POST /api/registrar/sync (Sync Registry)</option>
+              </select>
+              <button class="control-btn" style="background: var(--accent-color); color: #000; border: none; font-weight: bold;" onclick="triggerApiCall()"><span data-key="api-btn-send">ส่ง Request</span></button>
+            </div>
+
+            <span style="font-size: 0.75rem; color: var(--text-secondary); font-weight: bold;" data-key="api-label-headers">HTTP Headers (Simulated):</span>
+            <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 10px; font-family: var(--font-mono); font-size: 0.75rem; color: #94a3b8; margin: 5px 0 1.5rem 0;">
+              Content-Type: application/json<br>
+              Authorization: Bearer mock-jwt-token-bru-academic-2026
+            </div>
+
+            <span style="font-size: 0.75rem; color: var(--text-secondary); font-weight: bold;" data-key="api-label-response">Response Body (JSON):</span>
+            <div class="api-response" id="api-response-body">
+              {
+                "status": "idle",
+                "message": "Click 'ส่ง Request' to simulate API endpoint response"
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 ศูนย์นวัตกรรมและเทคโนโลยีภูมิปัญญาบุรีรัมย์ มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+    <p>ระบบพัฒนาขึ้นเพื่อยกระดับทุนวัฒนธรรมและคลังปัญญาด้วยกระบวนการวิจัยและบริการวิชาการ <span class="bru-brand">BRU Creative Economy</span></p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="login-modal-overlay" id="login-modal" style="display: none;">
+    <div class="login-modal-content">
+      <div class="login-modal-header">
+        <h3><i class="fa-solid fa-lock"></i> <span data-key="login-modal-title">เข้าสู่ระบบฐานข้อมูลภูมิปัญญาบุรีรัมย์</span></h3>
+        <button class="modal-close-btn" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <div class="login-modal-body">
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent-color); margin-bottom: 6px;" data-key="login-label-username">ชื่อผู้ใช้งาน (อีเมล)</label>
+            <input type="email" id="login-username" class="search-input" value="admin@bru.ac.th" required style="width: 100%;" placeholder="username@bru.ac.th">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent-color); margin-bottom: 6px;" data-key="login-label-password">รหัสผ่าน</label>
+            <input type="password" id="login-password" class="search-input" value="••••••••" required style="width: 100%;" placeholder="กรอกรหัสผ่าน">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent-color); margin-bottom: 6px;" data-key="label-role">ประเภทบัญชี / สิทธิ์การใช้งาน</label>
+            <select class="filter-select" id="login-role-select" style="width: 100%;">
+              <option value="user" data-key="role-user">ผู้ใช้ทั่วไป (Guest)</option>
+              <option value="writer" data-key="role-writer">ผู้บันทึกข้อมูล (Faculty Staff)</option>
+              <option value="admin" data-key="role-admin">ผู้ดูแลระบบ (Admin)</option>
+            </select>
+          </div>
+          <button type="submit" class="control-btn" style="width: 100%; justify-content: center; background: var(--accent-color); color: #000; border: none; font-weight: bold; padding: 12px; font-size: 0.95rem; border-radius: 8px;">
+            <i class="fa-solid fa-right-to-bracket"></i> <span data-key="btn-login-confirm">ยืนยันการเข้าสู่ระบบ</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Javascript files -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
